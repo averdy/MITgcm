@@ -90,7 +90,7 @@ c      ENDIF
 C Calculate carbon coefficients
          CALL GCHEM_COEFFS_SURF(
      I                       locTemp, locSalt,
-     I                       bi,bj,iMin,iMax,jMin,jMax,myThid)
+     I                       bi,bj,iMin,iMax,jMin,jMax,k,myThid)
 
 C Now correct the coefficients for pressure dependence
          CALL GCHEM_COEFFS_DEEP(

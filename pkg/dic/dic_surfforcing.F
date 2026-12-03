@@ -132,7 +132,7 @@ C for non-interactive Si
 #endif
         CALL GCHEM_COEFFS_SURF(
      I                       surftemp,surfsalt,
-     I                       bi,bj,iMin,iMax,jMin,jMax,myThid)
+     I                       bi,bj,iMin,iMax,jMin,jMax,kLev,myThid)
       ELSE
 #endif /*f ALLOW_AUTODIFF */
 #ifdef ALLOW_DEBUG

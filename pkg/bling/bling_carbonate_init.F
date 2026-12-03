@@ -206,7 +206,7 @@ C FOR NON-INTERACTIVE Si
           CALL GCHEM_COEFFS_SURF(
 cav changing surftheta to thetatmp
      I                       thetatmp,salttmp,
-     I                       bi,bj,iMin,iMax,jMin,jMax,myThid)
+     I                       bi,bj,iMin,iMax,jMin,jMax,k,myThid)
 C Now correct the coefficients for pressure dependence
           CALL GCHEM_COEFFS_DEEP(
      I                       thetatmp,salttmp,

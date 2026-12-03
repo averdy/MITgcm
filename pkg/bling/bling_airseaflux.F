@@ -155,7 +155,7 @@ c     IF (debugMode) CALL DEBUG_CALL('CARBON_COEFFS_SOLVESAPHE',myThid)
 #endif
        CALL GCHEM_COEFFS_SURF(
      I                       surftemp,surfsalt,
-     I                       bi,bj,iMin,iMax,jMin,jMax,myThid)
+     I                       bi,bj,iMin,iMax,jMin,jMax,kLev,myThid)
       ELSE
 #endif
 #ifdef ALLOW_DEBUG
