@@ -5,10 +5,10 @@
 (PID.TID 0000.0001) // ======================================================
 (PID.TID 0000.0001) // execution environment starting up...
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) // MITgcmUV version:  checkpoint69e
+(PID.TID 0000.0001) // MITgcmUV version:  checkpoint69r
 (PID.TID 0000.0001) // Build user:        jahn
-(PID.TID 0000.0001) // Build host:        node669.ib
-(PID.TID 0000.0001) // Build date:        Tue Jun 10 13:22:27 EDT 2025
+(PID.TID 0000.0001) // Build host:        node1628
+(PID.TID 0000.0001) // Build date:        Fri Dec  4 10:55:01 EST 2026
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Execution Environment parameter file "eedata"
@@ -58,7 +58,7 @@
 (PID.TID 0000.0001) maxLengthPrt1D=   65 /* maxLength of 1D array printed to StdOut */
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) ======= Starting MPI parallel Run =========
-(PID.TID 0000.0001)  My Processor Name (len: 10 ) = node669.ib
+(PID.TID 0000.0001)  My Processor Name (len:  8 ) = node1628
 (PID.TID 0000.0001)  Located at (  0,  0) on processor grid (0:  1,0:  1)
 (PID.TID 0000.0001)  Origin at  (     1,     1) on global grid (1:   128,1:    64)
 (PID.TID 0000.0001)  North neighbor = processor 0001
@@ -142,7 +142,6 @@
 (PID.TID 0000.0001) > pChkptFreq = 216000.,
 (PID.TID 0000.0001) > chkptFreq  = 216000.,
 (PID.TID 0000.0001) > dumpFreq   = 216000.,
-(PID.TID 0000.0001) ># taveFreq   = 216000.,
 (PID.TID 0000.0001) > monitorFreq= 86400.,
 (PID.TID 0000.0001) > tauThetaClimRelax = 5184000.,
 (PID.TID 0000.0001) > tauSaltClimRelax  = 7776000.,
@@ -207,6 +206,8 @@
 (PID.TID 0000.0001)  PACKAGES_BOOT: On/Off package Summary
  --------  pkgs with a standard "usePKG" On/Off switch in "data.pkg":  --------
  pkg/gmredi               compiled   and   used ( useGMRedi                = T )
+ pkg/cal                  compiled but not used ( useCAL                   = F )
+ pkg/obsfit               compiled but not used ( useOBSFIT                = F )
  pkg/ptracers             compiled   and   used ( usePTRACERS              = T )
  pkg/gchem                compiled   and   used ( useGCHEM                 = T )
  pkg/diagnostics          compiled   and   used ( useDiagnostics           = T )
@@ -359,9 +360,25 @@
 (PID.TID 0000.0001) > &GCHEM_PARM01
 (PID.TID 0000.0001) >  useBLING=.TRUE.,
 (PID.TID 0000.0001) >  nsubtime=1,
+(PID.TID 0000.0001) >  selectBTconst=1,
+(PID.TID 0000.0001) >  selectFTconst=1,
+(PID.TID 0000.0001) >  selectHFconst=1,
+(PID.TID 0000.0001) >  selectK1K2const=6,
+(PID.TID 0000.0001) ># Munhoven "GENERAL" solver: =1 ; Munhoven "SEC" solver: =2 ; Munhoven "FAST" solver: =3
+(PID.TID 0000.0001) >  selectPHsolver=1,
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  GCHEM_READPARMS: finished reading data.gchem
+(PID.TID 0000.0001) 
+(PID.TID 0000.0001) // ===================================
+(PID.TID 0000.0001) // GCHEM package parameters :
+(PID.TID 0000.0001) // ===================================
+(PID.TID 0000.0001) Using Munhoven (2013) Solvesaphe for pH/pCO2
+(PID.TID 0000.0001) Using Munhoven (2013) Solvesaphe carbon coefficients
+(PID.TID 0000.0001) Using Waters et al. (2014) K1 and K2 coefficients
+(PID.TID 0000.0001) Using Dickson and Riley (1979) KF coefficient
+(PID.TID 0000.0001) Using Uppstrom (1974) BT estimation from salinity
+(PID.TID 0000.0001) Using Riley (1965) FT estimation from salinity
 (PID.TID 0000.0001)  BLING_READPARMS: opening data.bling
 (PID.TID 0000.0001)  OPEN_COPY_DATA_FILE: opening file data.bling
 (PID.TID 0000.0001) // =======================================================
@@ -369,12 +386,6 @@
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) ># BLING parameters
 (PID.TID 0000.0001) > &ABIOTIC_PARMS
-(PID.TID 0000.0001) >  selectBTconst=1,
-(PID.TID 0000.0001) >  selectFTconst=1,
-(PID.TID 0000.0001) >  selectHFconst=1,
-(PID.TID 0000.0001) >  selectK1K2const=6,
-(PID.TID 0000.0001) ># Munhoven "GENERAL" solver: =1 ; Munhoven "SEC" solver: =2 ; Munhoven "FAST" solver: =3
-(PID.TID 0000.0001) >  selectPHsolver=1,
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) >
 (PID.TID 0000.0001) > &BIOTIC_PARMS
@@ -389,12 +400,6 @@
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  BLING_READPARMS: finished reading data.BLING
-(PID.TID 0000.0001) Using Munhoven (2013) Solvesaphe for pH/pCO2
-(PID.TID 0000.0001) Using Munhoven (2013) Solvesaphe carbon coefficients
-(PID.TID 0000.0001) Using Waters et al. (2014) K1 and K2 coefficients
-(PID.TID 0000.0001) Using Dickson and Riley (1979) KF coefficient
-(PID.TID 0000.0001) Using Uppstrom (1974) BT estimation from salinity
-(PID.TID 0000.0001) Using Riley (1965) FT estimation from salinity
 (PID.TID 0000.0001) GCHEM_TR_REGISTER:  Start registering GCHEM tracers
 (PID.TID 0000.0001)  BLING_TR_REGISTER: number of BLING tracers=    8
 (PID.TID 0000.0001)  BLING_TR_REGISTER:   starting at pTrc num =    1
@@ -747,17 +752,17 @@
 (PID.TID 0000.0001) PTRACERS_INIT_FIXED: updated GAD_OlMinSize=  2  0  1
 (PID.TID 0000.0001) ------------------------------------------------------------
 (PID.TID 0000.0001) DIAGNOSTICS_SET_LEVELS: done
-(PID.TID 0000.0001)  Total Nb of available Diagnostics: ndiagt=   425
+(PID.TID 0000.0001)  Total Nb of available Diagnostics: ndiagt=   428
 (PID.TID 0000.0001)  write list of available Diagnostics to file: available_diagnostics.log
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   218 TRAC01
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   232 TRAC02
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   246 TRAC03
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   260 TRAC04
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   274 TRAC05
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   288 TRAC06
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   302 TRAC07
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   316 TRAC08
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   110 CSound
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   221 TRAC01
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   235 TRAC02
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   249 TRAC03
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   263 TRAC04
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   277 TRAC05
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   291 TRAC06
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   305 TRAC07
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   319 TRAC08
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   111 CSound
 (PID.TID 0000.0001)   space allocated for all diagnostics:     135 levels
 (PID.TID 0000.0001) DIAGNOSTICS_SET_POINTERS: Set levels for Outp.Stream: blingTracDiag
 (PID.TID 0000.0001)  Levels:       1.   2.   3.   4.   5.   6.   7.   8.   9.  10.  11.  12.  13.  14.  15.
@@ -1006,7 +1011,7 @@
 (PID.TID 0000.0001) hFacMinDr = /* minimum partial cell thickness ( m) */
 (PID.TID 0000.0001)                 5.000000000000000E+01
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) exactConserv =  /* Exact Volume Conservation on/off flag */
+(PID.TID 0000.0001) exactConserv = /* Update etaN from continuity Eq on/off flag */
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) linFSConserveTr = /* Tracer correction for Lin Free Surface on/off flag */
@@ -1089,18 +1094,15 @@
 (PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     0= Expl. ; 1= Impl. on provis. Vel ; 2= Fully Impl (with surf.P)
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) selectMetricTerms= /* Metric-Terms on/off flag (=0/1) */
+(PID.TID 0000.0001) selectMetricTerms= /* Scheme selector for Horizontal Metric Terms */
 (PID.TID 0000.0001)                       1
+(PID.TID 0000.0001)    = 0 : Off (ignore Spherical/Cylindrical Metric Terms)
+(PID.TID 0000.0001)    = 1 : original discretization
+(PID.TID 0000.0001)    = 2 : using (Spherical) grid-spacing
+(PID.TID 0000.0001)    = 3 : as 2 but gU-Metric inside Advection
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) useNHMTerms = /* Non-Hydrostatic Metric-Terms on/off */
 (PID.TID 0000.0001)                   F
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) selectCoriMap = /* Coriolis Map options (0,1,2,3)*/
-(PID.TID 0000.0001)                       2
-(PID.TID 0000.0001)     0= f-Plane ; 1= Beta-Plane ; 2= Spherical ; 3= read from file
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) select3dCoriScheme= /* 3-D Coriolis on/off flag (=0/1) */
-(PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) useCoriolis =  /* Coriolis on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1108,12 +1110,23 @@
 (PID.TID 0000.0001) useCDscheme =  /* CD scheme on/off flag */
 (PID.TID 0000.0001)                   T
 (PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) selectCoriMap = /* Coriolis Map options (0,1,2,3)*/
+(PID.TID 0000.0001)                       2
+(PID.TID 0000.0001)     0= f-Plane ; 1= Beta-Plane ; 2= Spherical ; 3= read from file
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) select3dCoriScheme= /* Scheme selector for 3-D Coriolis-Term */
+(PID.TID 0000.0001)                       0
+(PID.TID 0000.0001)    = 0 : Off (ignore 3-D Coriolis Terms in Omega.Cos(Lat) )
+(PID.TID 0000.0001)    = 1 : original discretization ; = 2 : using averaged Transport
+(PID.TID 0000.0001)    = 3 : same as 2 with hFac in gW_Cor
+(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) selectCoriScheme= /* Scheme selector for Coriolis-Term */
 (PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)    = 0 : original discretization (simple averaging, no hFac)
 (PID.TID 0000.0001)    = 1 : Wet-point averaging (Jamar & Ozer 1986)
 (PID.TID 0000.0001)    = 2 : energy conserving scheme (no hFac weight)
 (PID.TID 0000.0001)    = 3 : energy conserving scheme using Wet-point averaging
+(PID.TID 0000.0001)    = 4 : hFac weighted average (Angular Mom. conserving)
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) momForcing =  /* Momentum forcing on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1153,6 +1166,9 @@
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) tempForcing  =  /* Temperature forcing on/off flag */
 (PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) selectPenetratingSW = /* short wave penetration selector */
+(PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) doThetaClimRelax = /* apply SST relaxation on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1911,6 +1927,15 @@
 (PID.TID 0000.0001) globalArea = /* Integrated horizontal Area (m^2) */
 (PID.TID 0000.0001)                 3.303322488638320E+14
 (PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) rAc_3dMean = /* 3-D Averaged grid-cell Area (m^2) */
+(PID.TID 0000.0001)                 7.602653622583694E+10
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) n2dWetPts = /* Number of wet surface points (-) */
+(PID.TID 0000.0001)                 4.447000000000000E+03
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) n3dWetPts = /* Number of wet grid points (-) */
+(PID.TID 0000.0001)                 5.567300000000000E+04
+(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) the_run_name = /* Name of this simulation */
 (PID.TID 0000.0001)               'Tutorial Biogeo'
 (PID.TID 0000.0001)     ;
@@ -2030,13 +2055,7 @@
 (PID.TID 0000.0001) PTRACERS_dumpFreq = /* Frequency^-1 for snapshot output (s) */
 (PID.TID 0000.0001)                 2.160000000000000E+05
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) PTRACERS_taveFreq = /* Frequency^-1 for time-Aver. output (s) */
-(PID.TID 0000.0001)                 0.000000000000000E+00
-(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) PTRACERS_useRecords = /* all tracers in 1 file */
-(PID.TID 0000.0001)                   F
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) PTRACERS_timeave_mnc = /* use MNC for Tave output */
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) PTRACERS_snapshot_mnc = /* use MNC for snapshot output */
@@ -2474,6 +2493,41 @@
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001)  -----------------------------------
 (PID.TID 0000.0001) GCHEM_CHECK  --> Starts to check GCHEM set-up
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // pkg/gchem configuration
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) //
+(PID.TID 0000.0001) useCFC = /* use pkg/cfc */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useDIC =  /* use pkg/dic */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useBLING = /* use pkg/bling */
+(PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useSPOIL = /* use pkg/spoil */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useDARWIN = /* use pkg/darwin */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) nsubtime = /* number of sub-timesteps withing bgc-module */
+(PID.TID 0000.0001)                       1
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_ForcingPeriod = /* gchem forcing period (s) */
+(PID.TID 0000.0001)                 2.592000000000000E+06
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_ForcingCycle = /* period of gchem forcing cycle (s) */
+(PID.TID 0000.0001)                 3.110400000000000E+07
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_secondsPerYear = /* second in a year for light computations */
+(PID.TID 0000.0001)                 3.110400000000000E+07
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of pkg/gchem config. summary
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) 
 (PID.TID 0000.0001) GCHEM_CHECK  <-- Ends Normally
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) GAD_CHECK: #define ALLOW_GENERIC_ADVDIFF
@@ -2503,21 +2557,21 @@ listId=    1 ; file name: blingTracDiag
     8  |    8  |    432000.000000         0.000000 |  15
  levels:   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
  diag# | name   |   ipt  |  iMate | kLev|   count |   mate.C|           
-   218 |TRAC01  |      1 |      0 |  15 |       0 |
-   232 |TRAC02  |     16 |      0 |  15 |       0 |
-   246 |TRAC03  |     31 |      0 |  15 |       0 |
-   260 |TRAC04  |     46 |      0 |  15 |       0 |
-   274 |TRAC05  |     61 |      0 |  15 |       0 |
-   288 |TRAC06  |     76 |      0 |  15 |       0 |
-   302 |TRAC07  |     91 |      0 |  15 |       0 |
-   316 |TRAC08  |    106 |      0 |  15 |       0 |
+   221 |TRAC01  |      1 |      0 |  15 |       0 |
+   235 |TRAC02  |     16 |      0 |  15 |       0 |
+   249 |TRAC03  |     31 |      0 |  15 |       0 |
+   263 |TRAC04  |     46 |      0 |  15 |       0 |
+   277 |TRAC05  |     61 |      0 |  15 |       0 |
+   291 |TRAC06  |     76 |      0 |  15 |       0 |
+   305 |TRAC07  |     91 |      0 |  15 |       0 |
+   319 |TRAC08  |    106 |      0 |  15 |       0 |
 ------------------------------------------------------------------------
 listId=    2 ; file name: soundSpeedDiag
  nFlds, nActive,       freq     &     phase        , nLev               
     1  |    1  |     86400.000000         0.000000 |  15
  levels:   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
  diag# | name   |   ipt  |  iMate | kLev|   count |   mate.C|           
-   110 |CSound  |    121 |      0 |  15 |       0 |
+   111 |CSound  |    121 |      0 |  15 |       0 |
 ------------------------------------------------------------------------
 Global & Regional Statistics diagnostics: Number of lists:     0
 ------------------------------------------------------------------------
@@ -2798,16 +2852,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3452019434181E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3452019433932E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8059981415653E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008867677506E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6961384014076E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2676077981917E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6961384006256E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2676077978866E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3977542344670E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1285853512064E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062095518702E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743570618829E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3428146737523E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743570625062E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3428146741517E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7859394822342E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7116587973888E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341138705396E-01
@@ -2942,16 +2996,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451681591862E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451681591394E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058663345382E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008884829982E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6960689166525E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2428704008804E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6960689153896E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2428703997433E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3977321596290E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1286454619499E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062086790593E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743736854845E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3393304354309E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743736866771E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3393304346871E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7817461289283E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7108251651298E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341337572894E-01
@@ -2985,7 +3039,7 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // End MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
- Computing Diagnostic #   110 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
+ Computing Diagnostic #   111 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
  EXTERNAL_FIELDS_LOAD,         2 : iP,iLd,i0,i1=   12    1   12    1 ; Wght=  0.4666666667  0.5333333333
  BLING_FIELDS_LOAD,         2 : iP,iLd,i0,i1=   12    1   12    1 ; Wght=  0.4666666667  0.5333333333
  cg2d: Sum(rhs),rhsMax =  -2.27373675443232E-13  3.24238547970697E+00
@@ -3087,16 +3141,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451337849537E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451337848872E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058055474468E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008923694035E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6953393250559E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2112069750005E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6953393233911E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2112069732832E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3976888037187E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1284622379484E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062067594252E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1745226338606E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3335510646260E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1745226355516E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3335510632601E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7777455295446E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7112364008100E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341693244005E-01
@@ -3231,16 +3285,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3450950149034E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3450950148192E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058254824154E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008980003167E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6941355896204E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.1839657639764E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6941355875994E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.1839657620453E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3976496794389E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1282479300592E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062039786166E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1747782234963E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3275219515732E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1747782256448E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3275219503916E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7739130298064E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7105372116531E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7342194072077E-01
@@ -3274,150 +3328,150 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // End MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
- Computing Diagnostic #   110 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
+ Computing Diagnostic #   111 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
 (PID.TID 0000.0001) %CHECKPOINT         4 ckptA
 (PID.TID 0000.0001)   Seconds in section "ALL                    [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   3.1185609064996243
-(PID.TID 0000.0001)         System time:   6.3404999673366547E-002
-(PID.TID 0000.0001)     Wall clock time:   3.3391680717468262
+(PID.TID 0000.0001)           User time:   2.1010600030422211
+(PID.TID 0000.0001)         System time:   1.9834004342556000E-002
+(PID.TID 0000.0001)     Wall clock time:   2.9100849628448486
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "INITIALISE_FIXED       [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   7.0903997868299484E-002
-(PID.TID 0000.0001)         System time:   7.5489990413188934E-003
-(PID.TID 0000.0001)     Wall clock time:  0.13234496116638184
+(PID.TID 0000.0001)           User time:   2.5066001340746880E-002
+(PID.TID 0000.0001)         System time:   6.3109993934631348E-003
+(PID.TID 0000.0001)     Wall clock time:  0.74400687217712402
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "THE_MAIN_LOOP          [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   3.0476358979940414
-(PID.TID 0000.0001)         System time:   5.5849000811576843E-002
-(PID.TID 0000.0001)     Wall clock time:   3.2067980766296387
+(PID.TID 0000.0001)           User time:   2.0759799890220165
+(PID.TID 0000.0001)         System time:   1.3512000441551208E-002
+(PID.TID 0000.0001)     Wall clock time:   2.1660530567169189
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "INITIALISE_VARIA    [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:  0.22485499083995819
-(PID.TID 0000.0001)         System time:   1.2583997100591660E-002
-(PID.TID 0000.0001)     Wall clock time:  0.26205396652221680
+(PID.TID 0000.0001)           User time:  0.14900900050997734
+(PID.TID 0000.0001)         System time:   4.6070069074630737E-003
+(PID.TID 0000.0001)     Wall clock time:  0.17389011383056641
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "MAIN LOOP           [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   2.8227588832378387
-(PID.TID 0000.0001)         System time:   4.3260999023914337E-002
-(PID.TID 0000.0001)     Wall clock time:   2.9447209835052490
+(PID.TID 0000.0001)           User time:   1.9269548803567886
+(PID.TID 0000.0001)         System time:   8.8970065116882324E-003
+(PID.TID 0000.0001)     Wall clock time:   1.9921410083770752
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "MAIN_DO_LOOP        [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   2.8227328956127167
-(PID.TID 0000.0001)         System time:   4.3260000646114349E-002
-(PID.TID 0000.0001)     Wall clock time:   2.9446940422058105
+(PID.TID 0000.0001)           User time:   1.9269309639930725
+(PID.TID 0000.0001)         System time:   8.8950023055076599E-003
+(PID.TID 0000.0001)     Wall clock time:   1.9921159744262695
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "FORWARD_STEP        [MAIN_DO_LOOP]":
-(PID.TID 0000.0001)           User time:   2.8226928710937500
-(PID.TID 0000.0001)         System time:   4.3258998543024063E-002
-(PID.TID 0000.0001)     Wall clock time:   2.9446520805358887
+(PID.TID 0000.0001)           User time:   1.9268928617238998
+(PID.TID 0000.0001)         System time:   8.8929980993270874E-003
+(PID.TID 0000.0001)     Wall clock time:   1.9920752048492432
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_STATEVARS_DIAGS  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   9.8219215869903564E-003
-(PID.TID 0000.0001)         System time:   7.4002891778945923E-005
-(PID.TID 0000.0001)     Wall clock time:   9.9208354949951172E-003
+(PID.TID 0000.0001)           User time:   6.9639682769775391E-003
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   6.9999694824218750E-003
 (PID.TID 0000.0001)          No. starts:           8
 (PID.TID 0000.0001)           No. stops:           8
 (PID.TID 0000.0001)   Seconds in section "LOAD_FIELDS_DRIVER  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   3.1249523162841797E-003
-(PID.TID 0000.0001)         System time:   1.8440000712871552E-003
-(PID.TID 0000.0001)     Wall clock time:   5.5081844329833984E-003
+(PID.TID 0000.0001)           User time:   2.5599747896194458E-003
+(PID.TID 0000.0001)         System time:   1.6740038990974426E-003
+(PID.TID 0000.0001)     Wall clock time:   4.5557022094726562E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "EXTERNAL_FLDS_LOAD [LOAD_FLDS_DRIVER]":
-(PID.TID 0000.0001)           User time:   1.9730329513549805E-003
-(PID.TID 0000.0001)         System time:   8.9799985289573669E-004
-(PID.TID 0000.0001)     Wall clock time:   3.0670166015625000E-003
+(PID.TID 0000.0001)           User time:   1.6569197177886963E-003
+(PID.TID 0000.0001)         System time:   9.2600286006927490E-004
+(PID.TID 0000.0001)     Wall clock time:   2.6619434356689453E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_ATMOSPHERIC_PHYS [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.5004148483276367E-005
-(PID.TID 0000.0001)         System time:   2.0004808902740479E-006
-(PID.TID 0000.0001)     Wall clock time:   2.9087066650390625E-005
+(PID.TID 0000.0001)           User time:   1.5988945960998535E-005
+(PID.TID 0000.0001)         System time:   2.0042061805725098E-006
+(PID.TID 0000.0001)     Wall clock time:   1.6212463378906250E-005
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_OCEANIC_PHYS     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.10016414523124695
-(PID.TID 0000.0001)         System time:   1.0169968008995056E-003
-(PID.TID 0000.0001)     Wall clock time:  0.10147666931152344
+(PID.TID 0000.0001)           User time:   6.8106129765510559E-002
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   6.8436861038208008E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "THERMODYNAMICS      [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   1.5178411602973938
-(PID.TID 0000.0001)         System time:   9.5059946179389954E-003
-(PID.TID 0000.0001)     Wall clock time:   1.5310328006744385
+(PID.TID 0000.0001)           User time:   1.0722330510616302
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   1.0771310329437256
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DYNAMICS            [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.34922498464584351
-(PID.TID 0000.0001)         System time:   4.9310028553009033E-003
-(PID.TID 0000.0001)     Wall clock time:  0.35502219200134277
+(PID.TID 0000.0001)           User time:  0.24198797345161438
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:  0.24308300018310547
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "SOLVE_FOR_PRESSURE  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   5.2710950374603271E-002
-(PID.TID 0000.0001)         System time:   1.8008053302764893E-005
-(PID.TID 0000.0001)     Wall clock time:   5.2852869033813477E-002
+(PID.TID 0000.0001)           User time:   3.8753092288970947E-002
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   3.8918018341064453E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "MOM_CORRECTION_STEP [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   9.3050003051757812E-003
-(PID.TID 0000.0001)         System time:   1.4998018741607666E-005
-(PID.TID 0000.0001)     Wall clock time:   9.3448162078857422E-003
+(PID.TID 0000.0001)           User time:   6.5860748291015625E-003
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   6.6230297088623047E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "INTEGR_CONTINUITY   [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   9.6790790557861328E-003
+(PID.TID 0000.0001)           User time:   6.7489743232727051E-003
 (PID.TID 0000.0001)         System time:   0.0000000000000000
-(PID.TID 0000.0001)     Wall clock time:   9.7017288208007812E-003
+(PID.TID 0000.0001)     Wall clock time:   6.7739486694335938E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "TRC_CORRECTION_STEP [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.0027160644531250E-005
+(PID.TID 0000.0001)           User time:   1.9073486328125000E-005
 (PID.TID 0000.0001)         System time:   0.0000000000000000
-(PID.TID 0000.0001)     Wall clock time:   2.2172927856445312E-005
+(PID.TID 0000.0001)     Wall clock time:   1.8835067749023438E-005
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "GCHEM_FORCING_SEP  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.47224611043930054
-(PID.TID 0000.0001)         System time:   1.0857999324798584E-002
-(PID.TID 0000.0001)     Wall clock time:  0.48431110382080078
+(PID.TID 0000.0001)           User time:  0.27538198232650757
+(PID.TID 0000.0001)         System time:   5.4199993610382080E-004
+(PID.TID 0000.0001)     Wall clock time:  0.27717018127441406
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "BLOCKING_EXCHANGES  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   7.5944244861602783E-002
-(PID.TID 0000.0001)         System time:   9.9900364875793457E-004
-(PID.TID 0000.0001)     Wall clock time:   7.7125787734985352E-002
+(PID.TID 0000.0001)           User time:   5.8222055435180664E-002
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   5.8473825454711914E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "MONITOR             [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   9.3388915061950684E-002
-(PID.TID 0000.0001)         System time:   1.0997056961059570E-005
-(PID.TID 0000.0001)     Wall clock time:   9.3623161315917969E-002
+(PID.TID 0000.0001)           User time:   5.9683024883270264E-002
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   5.9943914413452148E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_THE_MODEL_IO     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.10233306884765625
-(PID.TID 0000.0001)         System time:   4.0809959173202515E-003
-(PID.TID 0000.0001)     Wall clock time:  0.14318704605102539
+(PID.TID 0000.0001)           User time:   6.3436985015869141E-002
+(PID.TID 0000.0001)         System time:   1.7530024051666260E-003
+(PID.TID 0000.0001)     Wall clock time:   9.0535879135131836E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "PTRACERS_RESET      [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.1934509277343750E-005
-(PID.TID 0000.0001)         System time:   9.9837779998779297E-007
-(PID.TID 0000.0001)     Wall clock time:   2.3126602172851562E-005
+(PID.TID 0000.0001)           User time:   2.0027160644531250E-005
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   2.0027160644531250E-005
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_WRITE_PICKUP     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.6381015777587891E-002
-(PID.TID 0000.0001)         System time:   9.8880007863044739E-003
-(PID.TID 0000.0001)     Wall clock time:   7.1056127548217773E-002
+(PID.TID 0000.0001)           User time:   2.5771081447601318E-002
+(PID.TID 0000.0001)         System time:   4.9149990081787109E-003
+(PID.TID 0000.0001)     Wall clock time:   5.3014278411865234E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001) // ======================================================
@@ -3435,9 +3489,9 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) //          Total. Y spins =              0
 (PID.TID 0000.0001) //            Avg. Y spins =       0.00E+00
 (PID.TID 0000.0001) // o Thread number: 000001
-(PID.TID 0000.0001) //            No. barriers =           3004
+(PID.TID 0000.0001) //            No. barriers =           3010
 (PID.TID 0000.0001) //      Max. barrier spins =              1
 (PID.TID 0000.0001) //      Min. barrier spins =              1
-(PID.TID 0000.0001) //     Total barrier spins =           3004
+(PID.TID 0000.0001) //     Total barrier spins =           3010
 (PID.TID 0000.0001) //      Avg. barrier spins =       1.00E+00
 PROGRAM MAIN: Execution ended Normally
